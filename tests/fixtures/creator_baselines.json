@@ -1,0 +1,20 @@
+[
+  {
+    "platform": "instagram",
+    "creator_id": "ig_creator_small_1",
+    "handle": "workflow_lab",
+    "follower_count": 8500,
+    "recent_views": [
+      2100, 2400, 2600, 3000, 3100, 3300, 3500, 3800, 4100, 4400, 145000, 180000
+    ],
+    "fetched_at": "2026-12-23T00:00:00Z"
+  },
+  {
+    "platform": "instagram",
+    "creator_id": "ig_creator_small_2",
+    "handle": "tiny_ops",
+    "follower_count": 4200,
+    "recent_views": [900, 1200, 12000],
+    "fetched_at": "2026-12-23T00:00:00Z"
+  }
+]

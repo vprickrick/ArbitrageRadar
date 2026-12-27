@@ -1,0 +1,63 @@
+# Per-niche scoring thresholds and watch targets for ArbitrageRadar.
+# These are generic public portfolio examples. Keep private production configs in
+# config/niches.local.yaml (gitignored) and seed with:
+#   python -m src.cli seed --config config/niches.local.yaml --deactivate-missing
+
+niches:
+  - slug: tech-explainers-target
+    name: Developer Tools & Tech Explainers (Target)
+    pool_type: target
+    min_views: 50000
+    follower_min: 500
+    follower_max: 50000
+    niche_median_views: 12000
+    recency_days: 14
+    min_arbitrage_ratio: 8.0
+    min_engagement_rate: 0.002
+    active: true
+    watch_targets:
+      - platform: tiktok
+        target_type: keyword
+        query_value: coding tips
+        active: true
+      - platform: tiktok
+        target_type: keyword
+        query_value: system design explained
+        active: true
+      - platform: tiktok
+        target_type: hashtag
+        query_value: softwareengineering
+        active: true
+      - platform: instagram
+        target_type: hashtag
+        query_value: techexplainer
+        active: true
+
+  - slug: visual-storytelling-donor
+    name: High-Velocity Visual Storytelling (Donor)
+    pool_type: donor
+    min_views: 150000
+    follower_min: 1000
+    follower_max: 100000
+    niche_median_views: 35000
+    recency_days: 14
+    min_arbitrage_ratio: 10.0
+    min_engagement_rate: 0.002
+    active: true
+    watch_targets:
+      - platform: tiktok
+        target_type: hashtag
+        query_value: fyp
+        active: true
+      - platform: tiktok
+        target_type: keyword
+        query_value: 30 second breakdown
+        active: true
+      - platform: tiktok
+        target_type: keyword
+        query_value: visual essay hook
+        active: true
+      - platform: instagram
+        target_type: hashtag
+        query_value: visualstorytelling
+        active: true

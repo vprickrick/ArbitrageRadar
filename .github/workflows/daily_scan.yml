@@ -1,0 +1,90 @@
+name: Daily Content Arbitrage Scan
+
+on:
+  # Schedule disabled in the public repository (uncomment on your private fork after configuring Secrets):
+  # schedule:
+  #   # Run daily at 07:00 UTC
+  #   - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      max_candidates:
+        description: "Hard Pass-1 cap per watch target"
+        required: false
+        default: "15"
+        type: string
+      max_pass2:
+        description: "Hard Pass-2 creator lookup cap per niche"
+        required: false
+        default: "5"
+        type: string
+      digest_limit:
+        description: "Maximum Telegram digest cards to deliver"
+        required: false
+        default: "10"
+        type: string
+
+concurrency:
+  group: daily-arbitrar-scan
+  cancel-in-progress: false
+
+jobs:
+  daily-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system media tools (ffmpeg)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install project dependencies and yt-dlp
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . yt-dlp
+          ffmpeg -version | head -n 1
+          yt-dlp --version
+
+      - name: Apply PostgreSQL migrations
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          POSTGRES_CONNECT_TIMEOUT: "15"
+        run: python -m src.cli migrate
+
+      - name: Seed niches and watch targets (idempotent)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          POSTGRES_CONNECT_TIMEOUT: "15"
+        run: python -m src.cli seed --config config/niches.yaml --deactivate-missing
+
+      - name: Run scheduled 2-pass scan, analysis, and Telegram digest
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          POSTGRES_CONNECT_TIMEOUT: "15"
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
+          APIFY_TIKTOK_ACTOR: ${{ vars.APIFY_TIKTOK_ACTOR || 'clockworks~tiktok-scraper' }}
+          APIFY_INSTAGRAM_ACTOR: ${{ vars.APIFY_INSTAGRAM_ACTOR || 'apify~instagram-scraper' }}
+          CREATOR_CACHE_HOURS: ${{ vars.CREATOR_CACHE_HOURS || '24' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+          LLM_FALLBACK_MODEL: ${{ secrets.LLM_FALLBACK_MODEL }}
+          EMBEDDING_MODEL: ${{ secrets.EMBEDDING_MODEL }}
+          LLM_TIMEOUT_SECONDS: ${{ secrets.LLM_TIMEOUT_SECONDS || '120' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: >
+          python -m src.cli run-scheduled
+          --mode live
+          --max-candidates "${{ inputs.max_candidates || '15' }}"
+          --max-pass2 "${{ inputs.max_pass2 || '5' }}"
+          --digest-limit "${{ inputs.digest_limit || '10' }}"

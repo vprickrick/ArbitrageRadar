@@ -1,0 +1,72 @@
+[
+  {
+    "id": "5001001001001",
+    "type": "Video",
+    "productType": "clips",
+    "shortCode": "IGReelOut1",
+    "caption": "3 prompts that turned my boring spreadsheet into an automated CRM #aiautomation #solopreneur",
+    "hashtags": ["aiautomation", "solopreneur"],
+    "mentions": ["buildinpublic"],
+    "url": "https://www.instagram.com/reel/IGReelOut1/",
+    "likesCount": 6400,
+    "commentsCount": 920,
+    "videoPlayCount": 145000,
+    "timestamp": "2026-12-20T14:30:00.000Z",
+    "ownerId": "ig_creator_small_1",
+    "ownerUsername": "workflow_lab",
+    "paidPartnership": false,
+    "musicInfo": {
+      "audio_id": "ig_audio_9001"
+    }
+  },
+  {
+    "id": "5001001001002",
+    "type": "Video",
+    "productType": "clips",
+    "shortCode": "IGReelLow1",
+    "caption": "Quick update on my desk setup #aiautomation",
+    "hashtags": ["aiautomation"],
+    "mentions": [],
+    "url": "https://www.instagram.com/reel/IGReelLow1/",
+    "likesCount": -1,
+    "commentsCount": 18,
+    "videoViewCount": 12000,
+    "timestamp": "2026-12-21T10:00:00.000Z",
+    "ownerId": "ig_creator_small_2",
+    "ownerUsername": "tiny_ops",
+    "paidPartnership": false
+  },
+  {
+    "id": "5001001001003",
+    "type": "Video",
+    "productType": "clips",
+    "shortCode": "IGReelSpon",
+    "caption": "Sponsored demo of our new AI tool #aiautomation",
+    "hashtags": ["aiautomation"],
+    "mentions": [],
+    "url": "https://www.instagram.com/reel/IGReelSpon/",
+    "likesCount": 5200,
+    "commentsCount": 850,
+    "videoPlayCount": 180000,
+    "timestamp": "2026-12-21T18:00:00.000Z",
+    "ownerId": "ig_creator_small_1",
+    "ownerUsername": "workflow_lab",
+    "paidPartnership": true
+  },
+  {
+    "id": "5001001001004",
+    "type": "Sidecar",
+    "productType": "carousel_container",
+    "shortCode": "IGSidecar1",
+    "caption": "Carousel without view counts #aiautomation",
+    "hashtags": ["aiautomation"],
+    "mentions": [],
+    "url": "https://www.instagram.com/p/IGSidecar1/",
+    "likesCount": 1200,
+    "commentsCount": 300,
+    "timestamp": "2026-12-21T19:00:00.000Z",
+    "ownerId": "ig_creator_small_1",
+    "ownerUsername": "workflow_lab",
+    "paidPartnership": false
+  }
+]
